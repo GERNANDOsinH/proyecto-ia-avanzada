@@ -1,6 +1,3 @@
-#ifndef ALGORITHM_HPP
-#define ALGORITHM_HPP
-
 #include <vector>
 #include <random>
 #include <algorithm>
@@ -166,5 +163,3 @@ class IslandEA {
             return global_best;
         }
 };
-
-#endif
