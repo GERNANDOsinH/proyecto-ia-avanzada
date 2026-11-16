@@ -13,14 +13,14 @@ template <typename T>
 using TENSOR = std::vector<std::vector<std::vector<T>>>;
 
 namespace ProblemParams {
-    int N;           // Número de nodos en la red.
-    int M;           // Número tipos de leche.
-    int K;           // Número de vehiculos.
-    int maxQ;        // Capacidad de carga máxima de los vehiculos.
-    int maxP;        // Cantidad máxima de centros de acopio instalados.
-    int maxR;        // Distancia máxima entre dos nodos que puede recorrer un vehiculo.
+    int N;            // Número de nodos en la red.
+    int M;            // Número tipos de leche.
+    int K;            // Número de vehiculos.
+    int maxP;         // Cantidad máxima de centros de acopio instalados.
+    double maxR;      // Distancia máxima entre dos nodos que puede recorrer un vehiculo.
+    double maxQ;      // Capacidad de carga máxima de los vehiculos.
     VECTOR<double> D; // Demanda de cada tipo de leche.
-    VECTOR<int> MCC; // Indices de los nodos que pueden ser centros de acopio.
+    VECTOR<int> MCC;  // Indices de los nodos que pueden ser centros de acopio.
     MATRIZ<double> S; // Capacidad máxima de almacenar de cada centro de acopio. 
     MATRIZ<double> d; // Distancia entre cada nodo.
     MATRIZ<double> q; // Producción de cada tipo de leche en cada nodo, 0 no lo produce.
@@ -44,107 +44,90 @@ struct solution {
     VECTOR<int> w;    // w[k] tipo de leche que el vehiculo k transportara.
     MATRIZ<int> ruta; // ruta[k, i] : Nodo al que va el vehiculo k desde el nodo i.
     MATRIZ<int> z;    // z[i, m] : Centro de acopio al que envia leche de calidad m el nodo i.
-    TENSOR<double> f; // f[k, i, j] : Leche transportada por el vehiculo k al recorrer el arco (i, j).
+    TENSOR<double> f; // Variable de flujo
 };
 
 double EvalFuntion(solution& sol) {
     double ret = 0.0f;
-    int j;
+    MATRIZ<bool> recolectado(ProblemParams::N, VECTOR<bool>(ProblemParams::M, false));
     for (int k = 0;k < ProblemParams::K;k++) {
         for (int i = 0;i < ProblemParams::N;i++) {
-            j = sol.ruta[k][i];
-            if (j != -1)
+            const int j = sol.ruta[k][i];
+            if (j >= 0 && j < ProblemParams::N)
                 ret += ProblemParams::d[i][j];
+
+            if (j >= 0 && j < ProblemParams::N &&
+                k < static_cast<int>(sol.w.size()) &&
+                sol.w[k] >= 0 && sol.w[k] < ProblemParams::M &&
+                j < static_cast<int>(sol.z.size()) &&
+                sol.w[k] < static_cast<int>(sol.z[j].size()) &&
+                sol.z[j][sol.w[k]] >= 0) {
+                recolectado[j][sol.w[k]] = true;
+            }
+        }
+    }
+
+    for (int m = 0; m < ProblemParams::M; ++m) {
+        double cantidad_recolectada = 0.0;
+        for (int i = 0; i < ProblemParams::N; ++i) {
+            if (recolectado[i][m]) {
+                cantidad_recolectada += ProblemParams::q[i][m];
+            }
+        }
+        const double faltante = ProblemParams::D[m] - cantidad_recolectada;
+        if (faltante > 0.0) {
+            ret += GeneticParams::F * faltante;
         }
     }
     return ret;
 }
 
-// Función para leer la instancia con formato CPLEX-like
 int read_instance(const std::string& filepath) {
-    std::ifstream file(filepath);
-    if (!file.is_open()) {
-        std::cerr << "No se pudo abrir el archivo: " << filepath << std::endl;
-        return 1;
+    std::ifstream in(filepath);
+    if (!in.is_open()) {
+        std::cerr << "Error al abrir el archivo para lectura: " << filepath << std::endl;
+        return -1;
     }
 
-    std::string line, token, eq; // Declaramos 'eq' aquí para usarla en todo el bucle
-    while (std::getline(file, line)) {
-        if (line.empty()) continue;
-        std::istringstream iss(line);
-        iss >> token;
+    in >> ProblemParams::N >> ProblemParams::M >> ProblemParams::K;
+    in >> ProblemParams::maxQ >> ProblemParams::maxP >> ProblemParams::maxR;
 
-        // Ignorar prefijos "set" o "param"
-        if (token == "set" || token == "param") {
-            iss >> token;
-        }
+    int N = ProblemParams::N;
+    int M = ProblemParams::M;
 
-        if (token == "Nodes:") {
-            iss >> eq; // Consume el "="
-            std::string node;
-            ProblemParams::N = 0;
-            while (iss >> node && node != ";") {
-                ProblemParams::N++;
-            }
-        } 
-        else if (token == "I:") {
-            // Lógica para granjas (excluye depósito)
-        }
-        else if (token == "C:") {
-            iss >> eq; // Consume el "="
-            std::string loc;
-            while (iss >> loc && loc != ";") {
-                ProblemParams::MCC.push_back(std::stoi(loc));
-            }
-        }
-        else if (token == "MC:") {
-            iss >> eq >> ProblemParams::maxP; // 'eq' ya está definido
-        }
-        else if (token == "K:") {
-            iss >> eq; // Consume el "="
-            std::string truck;
-            ProblemParams::K = 0;
-            while (iss >> truck && truck != ";") {
-                ProblemParams::K++;
-            }
-        }
-        else if (token == "Q:") {
-            // Lógica para capacidad de camiones
-        }
-        else if (token == "MT:") {
-            // Lógica para máximo de camiones pequeños
-        }
-        else if (token == "P:") {
-            iss >> eq; // Consume el "="
-            // Leer demandas
-        }
-        else if (token == "qu:") {
-            iss >> eq; // Consume el "="
-            ProblemParams::q.assign(ProblemParams::N, VECTOR<double>(3, 0.0));
-            // Leer producción
-        }
-        else if (token == "cap:") {
-            iss >> eq; // Consume el "="
-            ProblemParams::S.assign(ProblemParams::N, VECTOR<double>(3, 0.0));
-            // Leer capacidades de MCC
-        }
-        else if (token == "c") {
-            // Leer matriz de distancias
-            std::string header; 
-            std::getline(file, header); // Ignora la fila de IDs
-            ProblemParams::d.assign(ProblemParams::N, VECTOR<double>(ProblemParams::N, 0.0));
-            
-            for (int i = 0; i < ProblemParams::N; ++i) {
-                std::getline(file, line);
-                std::istringstream row_iss(line);
-                std::string row_id;
-                row_iss >> row_id;
-                for (int j = 0; j < ProblemParams::N; ++j) {
-                    row_iss >> ProblemParams::d[i][j];
-                }
-            }
+    ProblemParams::D.resize(M);
+    for (int m = 0; m < M; ++m) {
+        in >> ProblemParams::D[m];
+    }
+
+    int mcc_size;
+    in >> mcc_size;
+    ProblemParams::MCC.resize(mcc_size);
+    for (int i = 0; i < mcc_size; ++i) {
+        in >> ProblemParams::MCC[i];
+    }
+
+    ProblemParams::S.assign(N, VECTOR<double>(M));
+    for (int i = 0; i < N; ++i) {
+        for (int m = 0; m < M; ++m) {
+            in >> ProblemParams::S[i][m];
         }
     }
-    file.close();
+
+    ProblemParams::d.assign(N, VECTOR<double>(N));
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            in >> ProblemParams::d[i][j];
+        }
+    }
+
+    ProblemParams::q.assign(N, VECTOR<double>(M));
+    for (int i = 0; i < N; ++i) {
+        for (int m = 0; m < M; ++m) {
+            in >> ProblemParams::q[i][m];
+        }
+    }
+
+    in.close();
     return 0;
 }
