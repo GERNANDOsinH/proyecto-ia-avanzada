@@ -14,6 +14,12 @@ int main() {
     if (read_instance(path) != 0)
         return 1;
 
+    cout << "Ingrese el número de islas: ";
+    if (!(cin >> GeneticParams::A) || GeneticParams::A <= 0) {
+        cerr << "El número de islas debe ser mayor que cero." << endl;
+        return 1;
+    }
+
     cout << "Ingrese el tamaño de la población: ";
     if (!(cin >> GeneticParams::B) || GeneticParams::B <= 0) {
         cerr << "El tamaño de la población debe ser mayor que cero." << endl;
@@ -23,6 +29,25 @@ int main() {
     cout << "Ingrese el número máximo de generaciones: ";
     if (!(cin >> GeneticParams::C) || GeneticParams::C < 0) {
         cerr << "El número de generaciones no puede ser negativo." << endl;
+        return 1;
+    }
+
+    int step;
+    cout << "Ingrese cada cuántas generaciones registrar la convergencia: ";
+    if (!(cin >> step) || step <= 0) {
+        cerr << "El intervalo de registro debe ser mayor que cero." << endl;
+        return 1;
+    }
+
+    cout << "Ingrese el intervalo entre migraciones (0 para desactivarlas): ";
+    if (!(cin >> GeneticParams::D) || GeneticParams::D < 0) {
+        cerr << "El intervalo entre migraciones no puede ser negativo." << endl;
+        return 1;
+    }
+
+    cout << "Ingrese el número de individuos que migran entre islas: ";
+    if (!(cin >> GeneticParams::E) || GeneticParams::E < 0) {
+        cerr << "El número de individuos que migran no puede ser negativo." << endl;
         return 1;
     }
 
@@ -36,10 +61,8 @@ int main() {
         return 1;
     }
 
-    Island algoritmo;
-    algoritmo.init_grasp(GeneticParams::B);
-    for (int generacion = 0; generacion < GeneticParams::C; ++generacion)
-        algoritmo.iteration();
+    IslandEA algoritmo;
+    algoritmo.run(step);
 
-    cout << "Mejor costo encontrado: " << algoritmo.getBest().costo << endl;
+    cout << "Mejor costo encontrado: " << algoritmo.getGlobalBest().costo << endl;
 }

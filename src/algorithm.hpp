@@ -1,16 +1,20 @@
 #pragma once
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <fstream>
+#include <iomanip>
 #include <limits>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include "utils.hpp"
 
 class Island {
     protected:
         VECTOR<solution> poblacion;
+        std::mt19937 rng;
         void evaluar_poblacion() {
             for (auto& sol : poblacion) {
                 sol.costo = EvalFuntion(sol);
@@ -32,7 +36,7 @@ class Island {
 
             // 1. Selección aleatoria-voraz de Centros de Acopio (MCC)
             VECTOR<int> candidatos_mcc = ProblemParams::MCC;
-            std::shuffle(candidatos_mcc.begin(), candidatos_mcc.end(), GeneticParams::rng);
+            std::shuffle(candidatos_mcc.begin(), candidatos_mcc.end(), rng);
             int num_mcc = std::min(ProblemParams::maxP, static_cast<int>(candidatos_mcc.size()));
             
             VECTOR<int> mcc_activos;
@@ -101,7 +105,7 @@ class Island {
 
                         // Seleccionar aleatoriamente un nodo de la RCL
                         std::uniform_int_distribution<int> dist_rcl(0, RCL.size() - 1);
-                        int siguiente = RCL[dist_rcl(GeneticParams::rng)];
+                        int siguiente = RCL[dist_rcl(rng)];
 
                         // Actualizar variables de decisión en la solución
                         double prod = ProblemParams::q[siguiente][m];
@@ -144,7 +148,7 @@ class Island {
             VECTOR<solution> padres;
             const std::size_t cantidad_padres = std::max<std::size_t>(2, (poblacion.size() + 1) / 2);
             for (std::size_t i = 0; i < cantidad_padres; i++)
-                padres.push_back(poblacion[seleccionar(GeneticParams::rng)]);
+                padres.push_back(poblacion[seleccionar(rng)]);
 
             struct Ruta {
                 int tipo = -1;
@@ -257,8 +261,8 @@ class Island {
             std::uniform_int_distribution<std::size_t> seleccionar_padre(0, padres.size() - 1);
 
             while (hijos.size() < poblacion.size()) {
-                const solution& padre1 = padres[seleccionar_padre(GeneticParams::rng)];
-                const solution& padre2 = padres[seleccionar_padre(GeneticParams::rng)];
+                const solution& padre1 = padres[seleccionar_padre(rng)];
+                const solution& padre2 = padres[seleccionar_padre(rng)];
                 solution hijo = padre1;
 
                 VECTOR<Ruta> rutas = extraer_rutas(padre1);
@@ -292,12 +296,12 @@ class Island {
                 VECTOR<Trabajo> destruidos;
                 if (!trabajos.empty()) {
                     const VECTOR<Ruta> rutas_originales = rutas;
-                    std::shuffle(trabajos.begin(), trabajos.end(), GeneticParams::rng);
+                    std::shuffle(trabajos.begin(), trabajos.end(), rng);
                     const std::size_t max_destruidos =
                         std::max<std::size_t>(1, (trabajos.size() + 2) / 3);
                     std::uniform_int_distribution<std::size_t> cantidad_destruccion(
                         1, max_destruidos);
-                    const std::size_t cantidad = cantidad_destruccion(GeneticParams::rng);
+                    const std::size_t cantidad = cantidad_destruccion(rng);
                     destruidos.assign(trabajos.begin(), trabajos.begin() + cantidad);
                     std::stable_sort(destruidos.begin(), destruidos.end(),
                         [](const Trabajo& a, const Trabajo& b) {
@@ -371,7 +375,7 @@ class Island {
                     std::uniform_int_distribution<std::size_t> elegir_insercion(
                         0, mejores_inserciones.size() - 1);
                     const auto [k, posicion] =
-                        mejores_inserciones[elegir_insercion(GeneticParams::rng)];
+                        mejores_inserciones[elegir_insercion(rng)];
                     rutas[k].clientes.insert(rutas[k].clientes.begin() + posicion,
                                              trabajo.cliente);
                 }
@@ -415,34 +419,34 @@ class Island {
             std::bernoulli_distribution elegir_valor(0.5);
 
             for (auto& individuo : poblacion) {
-                if (!mutar_individuo(GeneticParams::rng))
+                if (!mutar_individuo(rng))
                     continue;
 
                 // Mutar un bloque completo conserva la coherencia básica entre
                 // los índices y evita crear valores fuera de rango.
-                const int bloque = std::uniform_int_distribution<int>(0, 3)(GeneticParams::rng);
+                const int bloque = std::uniform_int_distribution<int>(0, 3)(rng);
                 if (bloque == 0 && !individuo.y.empty()) {
-                    const int indice = std::uniform_int_distribution<int>(0, individuo.y.size() - 1)(GeneticParams::rng);
-                    individuo.y[indice] = elegir_valor(GeneticParams::rng) ? 1 : 0;
+                    const int indice = std::uniform_int_distribution<int>(0, individuo.y.size() - 1)(rng);
+                    individuo.y[indice] = elegir_valor(rng) ? 1 : 0;
                 } else if (bloque == 1 && !individuo.w.empty()) {
-                    const int indice = std::uniform_int_distribution<int>(0, individuo.w.size() - 1)(GeneticParams::rng);
-                    individuo.w[indice] = std::uniform_int_distribution<int>(-1, std::max(0, ProblemParams::M - 1))(GeneticParams::rng);
+                    const int indice = std::uniform_int_distribution<int>(0, individuo.w.size() - 1)(rng);
+                    individuo.w[indice] = std::uniform_int_distribution<int>(-1, std::max(0, ProblemParams::M - 1))(rng);
                 } else if (bloque == 2 && !individuo.ruta.empty()) {
-                    const int k = std::uniform_int_distribution<int>(0, individuo.ruta.size() - 1)(GeneticParams::rng);
+                    const int k = std::uniform_int_distribution<int>(0, individuo.ruta.size() - 1)(rng);
                     if (!individuo.ruta[k].empty()) {
-                        const int i = std::uniform_int_distribution<int>(0, individuo.ruta[k].size() - 1)(GeneticParams::rng);
-                        individuo.ruta[k][i] = std::uniform_int_distribution<int>(-1, std::max(0, ProblemParams::N - 1))(GeneticParams::rng);
+                        const int i = std::uniform_int_distribution<int>(0, individuo.ruta[k].size() - 1)(rng);
+                        individuo.ruta[k][i] = std::uniform_int_distribution<int>(-1, std::max(0, ProblemParams::N - 1))(rng);
                     }
                 } else if (bloque == 3 && !individuo.z.empty()) {
-                    const int i = std::uniform_int_distribution<int>(0, individuo.z.size() - 1)(GeneticParams::rng);
+                    const int i = std::uniform_int_distribution<int>(0, individuo.z.size() - 1)(rng);
                     if (!individuo.z[i].empty()) {
-                        const int m = std::uniform_int_distribution<int>(0, individuo.z[i].size() - 1)(GeneticParams::rng);
+                        const int m = std::uniform_int_distribution<int>(0, individuo.z[i].size() - 1)(rng);
                         if (ProblemParams::MCC.empty()) {
                             individuo.z[i][m] = -1;
                         } else {
                             const int centro = std::uniform_int_distribution<int>(
-                                0, ProblemParams::MCC.size() - 1)(GeneticParams::rng);
-                            individuo.z[i][m] = elegir_valor(GeneticParams::rng)
+                                0, ProblemParams::MCC.size() - 1)(rng);
+                            individuo.z[i][m] = elegir_valor(rng)
                                 ? ProblemParams::MCC[centro]
                                 : -1;
                         }
@@ -452,7 +456,7 @@ class Island {
             }
         }
     public:
-        Island() { }
+        Island() : rng(GeneticParams::rng()) { }
         void init_grasp(int pop_size, double alpha = 0.3) {
             poblacion.clear();
             poblacion.reserve(pop_size);
@@ -467,22 +471,25 @@ class Island {
             evaluar_poblacion();
         }
         void importar(const VECTOR<solution>& immigrants) {
-            int target_idx = poblacion.size() - 1;
-            for (const auto& immigrant : immigrants) {
-                if (target_idx >= 0) {
-                    poblacion[target_idx] = immigrant;
-                    target_idx--;
-                }
+            const std::size_t cantidad = std::min(poblacion.size(), immigrants.size());
+            for (std::size_t i = 0; i < cantidad; ++i) {
+                poblacion[poblacion.size() - 1 - i] = immigrants[i];
             }
+            evaluar_poblacion();
         }
         VECTOR<solution> exportar(int count) const {
             VECTOR<solution> emigrants;
-            for (int i = 0; i < count && i < poblacion.size(); ++i) {
+            const std::size_t cantidad = std::min(
+                poblacion.size(), static_cast<std::size_t>(std::max(0, count)));
+            emigrants.reserve(cantidad);
+            for (std::size_t i = 0; i < cantidad; ++i) {
                 emigrants.push_back(poblacion[i]);
             }
             return emigrants;
         }
         solution getBest() const {
+            if (poblacion.empty())
+                throw std::logic_error("La isla no tiene una población inicializada.");
             return poblacion.front();
         }
 };
@@ -491,22 +498,40 @@ class IslandEA {
     protected:
         VECTOR<Island> islands;
         void migrar() {
-            // Topología de anillo (Ring Topology): Isla 0 exporta a Isla 1, Isla 1 a Isla 2...
-            MATRIZ<solution> migration_buffer(GeneticParams::A);
+            if (islands.size() < 2 || GeneticParams::E <= 0)
+                return;
 
-            // Recopilar emigrantes
-            for (int i = 0; i < GeneticParams::A; ++i) {
+            // Topología de anillo (Ring Topology): Isla 0 exporta a Isla 1, Isla 1 a Isla 2...
+            MATRIZ<solution> migration_buffer(islands.size());
+
+            // Recopilar emigrantes antes de distribuirlos para evitar migraciones en cascada.
+            for (std::size_t i = 0; i < islands.size(); ++i) {
                 migration_buffer[i] = islands[i].exportar(GeneticParams::E);
             }
 
-            // Insertar inmigrantes en la isla vecina
-            for (int i = 0; i < GeneticParams::A; ++i) {
-                int next_island = (i + 1) % GeneticParams::A;
+            for (std::size_t i = 0; i < islands.size(); ++i) {
+                const std::size_t next_island = (i + 1) % islands.size();
                 islands[next_island].importar(migration_buffer[i]);
             }
         }
+        void ejecutar_generacion(int gen) {
+            #pragma omp parallel for schedule(static)
+            for (int i = 0; i < static_cast<int>(islands.size()); ++i)
+                islands[i].iteration();
+
+            if (GeneticParams::D > 0 && gen % GeneticParams::D == 0)
+                migrar();
+        }
     public:
         IslandEA() {
+            if (GeneticParams::A <= 0)
+                throw std::invalid_argument("El número de islas debe ser mayor que cero.");
+            if (GeneticParams::B <= 0)
+                throw std::invalid_argument("El tamaño de población debe ser mayor que cero.");
+            if (GeneticParams::C < 0 || GeneticParams::D < 0 || GeneticParams::E < 0)
+                throw std::invalid_argument(
+                    "Las generaciones, el intervalo y el número de migrantes no pueden ser negativos.");
+
             islands.resize(GeneticParams::A);
             for (int i = 0; i < GeneticParams::A; ++i) {
                 // Variamos ligeramente alpha entre islas (0.15 a 0.45) para mayor diversidad inicial
@@ -516,18 +541,44 @@ class IslandEA {
         }
         void run() {
             for (int gen = 1; gen <= GeneticParams::C; ++gen) {
-                // 1. Evolución paralela (ideal para paralelizar con hilos)
-                for (auto& island : islands)
-                    island.iteration();
-
-                // 2. Fase de Migración Inter-islas
-                if (gen % GeneticParams::D == 0)
-                    migrar();
+                ejecutar_generacion(gen);
             }
         }
+        void run(int step) {
+            if (step <= 0)
+                throw std::invalid_argument("El intervalo de registro debe ser mayor que cero.");
+
+            std::ofstream output("convergencia.txt");
+            if (!output)
+                throw std::runtime_error("No se pudo crear el archivo convergencia.txt.");
+
+            output << "generacion mejor_costo tiempo_segundos\n" << std::setprecision(17);
+            const auto inicio = std::chrono::steady_clock::now();
+            auto registrar = [&](int generacion) {
+                const double tiempo = std::chrono::duration<double>(
+                    std::chrono::steady_clock::now() - inicio).count();
+                output << generacion << ' ' << getGlobalBest().costo << ' ' << tiempo << '\n';
+                if (!output)
+                    throw std::runtime_error("Error al escribir en convergencia.txt.");
+            };
+
+            registrar(0);
+            for (int gen = 1; gen <= GeneticParams::C; ++gen) {
+                ejecutar_generacion(gen);
+                if (gen % step == 0 || gen == GeneticParams::C)
+                    registrar(gen);
+            }
+            output.flush();
+            if (!output)
+                throw std::runtime_error("Error al guardar convergencia.txt.");
+        }
         solution getGlobalBest() const {
+            if (islands.empty())
+                throw std::logic_error("El algoritmo no tiene islas inicializadas.");
+
             solution global_best = islands[0].getBest();
-            for (const auto& island : islands) {
+            for (std::size_t i = 1; i < islands.size(); ++i) {
+                const Island& island = islands[i];
                 if (island.getBest().costo < global_best.costo) {
                     global_best = island.getBest();
                 }
