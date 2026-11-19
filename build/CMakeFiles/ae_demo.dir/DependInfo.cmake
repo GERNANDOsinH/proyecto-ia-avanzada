@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/examples/main.cpp" "CMakeFiles/ae_demo.dir/examples/main.cpp.o" "gcc" "CMakeFiles/ae_demo.dir/examples/main.cpp.o.d"
+  "/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/examples/main.cpp" "CMakeFiles/ae_demo.dir/examples/main.cpp.o" "gcc" "CMakeFiles/ae_demo.dir/examples/main.cpp.o.d"
   "" "ae_demo" "gcc" "CMakeFiles/ae_demo.dir/link.d"
   )
 

@@ -22,6 +22,7 @@ struct Stats {
 
 State extract(const solution& s);
 solution build(const State& state);
+VECTOR<int> available_bases(const State& state);
 Stats summarize(const State& state);
 double route_distance(const Route& route);
 double insertion_delta(const Route& route, int client, std::size_t position);

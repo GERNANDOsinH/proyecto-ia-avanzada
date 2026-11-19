@@ -42,8 +42,7 @@ namespace ProblemParams {
         return maxR <= 0.0 || !std::isfinite(maxR) || d[from][to] <= maxR + eps;
     }
     inline bool base_allowed(int node) {
-        return std::find(MCC.begin(), MCC.end(), node) != MCC.end() ||
-            (MCC.empty() && node == depot);
+        return node == depot || std::find(MCC.begin(), MCC.end(), node) != MCC.end();
     }
 }
 

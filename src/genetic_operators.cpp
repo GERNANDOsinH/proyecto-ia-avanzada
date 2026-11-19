@@ -66,23 +66,24 @@ bool try_one_change(routing::State& state, std::mt19937& rng, int kind) {
         to.insert(to.begin() + j, client);
         return true;
     }
-    if (kind == 3) { // Cambiar base por otro centro ya abierto
-        if (nonempty.empty() || state.activeCenters.size() < 2) return false;
+    if (kind == 3) { // Cambiar base a un centro abierto o al deposito
+        if (nonempty.empty()) return false;
         const int k = nonempty[randint(rng, 0, nonempty.size()-1)];
         auto& route = state.routes[k];
         std::vector<int> alternatives;
-        for (int center : state.activeCenters)
-            if (center != route.base) alternatives.push_back(center);
+        for (int base : routing::available_bases(state))
+            if (base != route.base) alternatives.push_back(base);
+        if (alternatives.empty()) return false;
         route.base = alternatives[randint(rng, 0, alternatives.size()-1)];
         return true;
     }
     if (kind == 4) { // Sustituir un centro abierto por otro candidato.
         if (state.activeCenters.empty()) return false;
         std::vector<int> alternatives = ProblemParams::MCC;
-        if (alternatives.empty()) alternatives.push_back(ProblemParams::depot);
         alternatives.erase(std::remove_if(alternatives.begin(), alternatives.end(),
             [&](int candidate) {
-                return std::find(state.activeCenters.begin(), state.activeCenters.end(), candidate)
+                return candidate == ProblemParams::depot ||
+                    std::find(state.activeCenters.begin(), state.activeCenters.end(), candidate)
                     != state.activeCenters.end();
             }), alternatives.end());
         if (alternatives.empty()) return false;

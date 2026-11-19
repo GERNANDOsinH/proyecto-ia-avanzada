@@ -1,7 +1,7 @@
-/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/build/CMakeFiles/island_ea.dir
-/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/build/CMakeFiles/ae_demo.dir
-/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/build/CMakeFiles/ae_tests.dir
-/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/build/CMakeFiles/ae_benchmark.dir
-/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/build/CMakeFiles/test.dir
-/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/build/CMakeFiles/edit_cache.dir
-/home/fhernand/Documents/Clases/Inteligencia Artificial Avanzada/Proyecto/proyecto-ia-avanzada/build/CMakeFiles/rebuild_cache.dir
+/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/build/CMakeFiles/island_ea.dir
+/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/build/CMakeFiles/ae_demo.dir
+/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/build/CMakeFiles/ae_tests.dir
+/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/build/CMakeFiles/ae_benchmark.dir
+/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/build/CMakeFiles/test.dir
+/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/build/CMakeFiles/edit_cache.dir
+/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/build/CMakeFiles/rebuild_cache.dir

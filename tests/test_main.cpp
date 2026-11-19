@@ -122,7 +122,6 @@ int main() {
         assert(std::abs(bruteForceDelta - routing::insertion_delta(route, 5, pos)) < 1e-9);
     }
     // Validar uso de capacidades individuales y rechazo de exceso.
-    auto state = routing::extract(best);
     auto lowCapacity = ProblemParams::snapshot();
     for (int k=0; k<lowCapacity.K; ++k) lowCapacity.vehicleCapacity[k]=0.1;
     ProblemParams::apply(lowCapacity);
@@ -133,12 +132,18 @@ int main() {
     ProblemParams::apply(blockedArc);
     assert(!evaluate_solution(best).feasible);
     ProblemParams::apply(before);
+    routing::State centerState;
+    centerState.activeCenters = {1};
+    centerState.routes.resize(ProblemParams::K);
+    centerState.routes[0] = {0, 1, {3}};
+    const auto viaCenter = routing::build(centerState);
+    assert(evaluate_solution(viaCenter).feasible);
     auto blockedCenter = ProblemParams::snapshot();
     for (int i = 0; i < blockedCenter.N; ++i)
         for (int m = 0; m < blockedCenter.M; ++m)
             blockedCenter.S[i][m] = 0.0;
     ProblemParams::apply(blockedCenter);
-    assert(!evaluate_solution(best).feasible);
+    assert(!evaluate_solution(viaCenter).feasible);
     ProblemParams::apply(before);
 
     GeneticParams::rng.seed(456);
@@ -166,14 +171,67 @@ int main() {
     const auto collected = evaluate_solution(structuredEA.getGlobalBest());
     assert(collected.feasible && collected.demandPenalty < 1e-9);
 
-    // Si maxP=0, no hay centros: faltante penalizado, pero solucion estructuralmente valida.
+    // Con un solo centro abierto, una mutacion puede mover la ruta entre ambas bases.
+    routing::State switchBase;
+    const int center = ProblemParams::MCC.front();
+    const int producer = std::find(ProblemParams::nodeIds.begin(), ProblemParams::nodeIds.end(), 20)
+        - ProblemParams::nodeIds.begin();
+    switchBase.activeCenters = {center};
+    switchBase.routes.resize(ProblemParams::K);
+    switchBase.routes[0] = {0, center, {producer}};
+    const auto centerParent = routing::build(switchBase);
+    assert(evaluate_solution(centerParent).feasible);
+    std::mt19937 mutationRng(123);
+    const auto movedToDepot = genetic::mutate(centerParent, mutationRng);
+    assert(movedToDepot && movedToDepot->b[0] == ProblemParams::depot);
+    const auto movedToCenter = genetic::mutate(*movedToDepot, mutationRng);
+    assert(movedToCenter && movedToCenter->b[0] == center);
+
+    // El deposito funciona como base incluso si hay centros candidatos y maxP=0.
     auto noCenter = ProblemParams::snapshot();
     noCenter.maxP = 0;
     ProblemParams::apply(noCenter);
     GeneticParams::rng.seed(123);
-    IslandEA unmetEA;
-    const auto unmet = evaluate_solution(unmetEA.getGlobalBest());
-    assert(unmet.feasible && unmet.demandPenalty > 0 && unmet.transportCost == 0);
+    IslandEA directEA;
+    directEA.run();
+    check_population(directEA);
+    const auto directSolution = directEA.getGlobalBest();
+    const auto direct = evaluate_solution(directSolution);
+    assert(direct.feasible && direct.demandPenalty == 0 && direct.transportCost == 52);
+    const auto directState = routing::extract(directSolution);
+    assert(directState.activeCenters.empty());
+    const int depot = noCenter.depot;
+    for (int k = 0; k < noCenter.K; ++k) {
+        const auto& r = directState.routes[k];
+        assert(r.base == depot && r.clients.size() == 1);
+        const int farm = r.clients.front();
+        assert(directSolution.ruta[k][depot] == farm && directSolution.ruta[k][farm] == depot);
+        assert(directSolution.z[farm][r.type] == depot);
+    }
+    assert(routing::summarize(directState).storageUsed[depot] == VECTOR<double>(noCenter.M, 0.0));
+    assert(routing::build(directState).ruta == directSolution.ruta);
+
+    // Romper solo el arco de retorno deja la ida permitida y la ruta no factible.
+    auto noReturn = noCenter;
+    const int farm = directState.routes[0].clients.front();
+    noReturn.maxR = 18;
+    noReturn.d[farm][depot] = 19;
+    ProblemParams::apply(noReturn);
+    assert(!evaluate_solution(directSolution).feasible);
+    routing::State emptyDirect = directState;
+    for (auto& r : emptyDirect.routes) r.clients.clear();
+    assert(!routing::can_insert(emptyDirect, routing::summarize(emptyDirect), 0, farm, 0));
+
+    auto lowDirectCapacity = noCenter;
+    lowDirectCapacity.vehicleCapacity[0] = 1;
+    ProblemParams::apply(lowDirectCapacity);
+    assert(!evaluate_solution(directSolution).feasible);
+
+    ProblemParams::apply(noCenter);
+    auto legacyDepot = directSolution;
+    legacyDepot.y[depot] = 1;
+    assert(evaluate_solution(legacyDepot).total() == direct.total());
+
     // Estrés con múltiples semillas, tipos y capacidades heterogéneas.
     ProblemInstance stress;
     stress.N=12; stress.M=3; stress.K=5; stress.maxP=2;

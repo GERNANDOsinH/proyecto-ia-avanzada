@@ -9,7 +9,7 @@ namespace routing {
 State extract(const solution& s) {
     State state;
     for (int i = 0; i < static_cast<int>(s.y.size()); ++i)
-        if (s.y[i] == 1) state.activeCenters.push_back(i);
+        if (s.y[i] == 1 && i != ProblemParams::depot) state.activeCenters.push_back(i);
     state.routes.resize(ProblemParams::K);
     for (int k = 0; k < ProblemParams::K; ++k) {
         auto& route = state.routes[k];
@@ -34,7 +34,7 @@ solution build(const State& state) {
     for (int center : state.activeCenters) {
         if (center < 0 || center >= ProblemParams::N)
             throw std::invalid_argument("Centro fuera de rango");
-        s.y[center] = 1;
+        if (center != ProblemParams::depot) s.y[center] = 1;
     }
     for (int k = 0; k < ProblemParams::K; ++k) {
         const auto& route = state.routes[k];
@@ -61,6 +61,13 @@ solution build(const State& state) {
     return s;
 }
 
+VECTOR<int> available_bases(const State& state) {
+    VECTOR<int> bases = state.activeCenters;
+    if (std::find(bases.begin(), bases.end(), ProblemParams::depot) == bases.end())
+        bases.push_back(ProblemParams::depot);
+    return bases;
+}
+
 Stats summarize(const State& state) {
     Stats summary;
     summary.vehicleLoad.assign(ProblemParams::K, 0.0);
@@ -73,10 +80,11 @@ Stats summarize(const State& state) {
         for (int node : route.clients) {
             const double amount = ProblemParams::q[node][route.type];
             summary.vehicleLoad[k] += amount;
-            summary.storageUsed[route.base][route.type] += amount;
             summary.collected[route.type] += amount;
             summary.served[node][route.type] = true;
         }
+        if (route.base != ProblemParams::depot)
+            summary.storageUsed[route.base][route.type] += summary.vehicleLoad[k];
     }
     return summary;
 }
@@ -106,13 +114,15 @@ bool can_insert(const State& state, const Stats& stats, int k, int client, std::
         client == ProblemParams::depot) return false;
     const auto& route = state.routes[k];
     const int m = route.type, base = route.base;
+    const bool direct = base == ProblemParams::depot;
     if (m < 0 || m >= ProblemParams::M || base < 0 || base >= ProblemParams::N ||
         client == base || pos > route.clients.size() ||
-        std::find(state.activeCenters.begin(), state.activeCenters.end(), base) == state.activeCenters.end() ||
         stats.served[client][m]) return false;
+    if (!direct && std::find(state.activeCenters.begin(), state.activeCenters.end(), base)
+        == state.activeCenters.end()) return false;
     const double amount = ProblemParams::q[client][m];
     if (amount <= eps || stats.vehicleLoad[k] + amount > ProblemParams::capacity(k) + eps ||
-        stats.storageUsed[base][m] + amount > ProblemParams::S[base][m] + eps)
+        (!direct && stats.storageUsed[base][m] + amount > ProblemParams::S[base][m] + eps))
         return false;
     const int previous = pos == 0 ? base : route.clients[pos - 1];
     const int next = pos == route.clients.size() ? base : route.clients[pos];
@@ -154,7 +164,7 @@ bool insert_best(State& state, Stats& stats, int client, int milk,
     const double amount = ProblemParams::q[client][milk];
     state.routes[k].clients.insert(state.routes[k].clients.begin() + best.second, client);
     stats.vehicleLoad[k] += amount;
-    stats.storageUsed[base][milk] += amount;
+    if (base != ProblemParams::depot) stats.storageUsed[base][milk] += amount;
     stats.collected[milk] += amount;
     stats.served[client][milk] = true;
     return true;

@@ -10,7 +10,7 @@ struct solution {
     MATRIZ<int> ruta;    // ruta[k][i]: siguiente nodo (-1 si no hay arco)
     MATRIZ<int> z;       // z[i][m]: base del vehiculo que recoge (i,m)
     TENSOR<double> f;    // Reservado para un modelo de flujo posterior; no participa en el costo
-    VECTOR<int> b;       // b[k]: base explicita del vehiculo (-1 si no se usa)
+    VECTOR<int> b;       // b[k]: centro abierto o deposito (-1 si no se usa)
 };
 
 inline solution empty_solution() {

@@ -30,7 +30,8 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
     int centers = 0;
     for (int i = 0; i < N; ++i) {
         if (s.y[i] != 0 && s.y[i] != 1) fail("y no es binaria");
-        if (s.y[i] == 1) {
+        // El deposito siempre esta disponible, incluso si una solucion anterior lo marca en y.
+        if (s.y[i] == 1 && i != ProblemParams::depot) {
             ++centers;
             if (!ProblemParams::base_allowed(i)) fail("Centro abierto fuera de MCC");
         }
@@ -51,7 +52,8 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
             fail("Vehiculo inactivo o base/tipo incoherente");
             continue;
         }
-        if (s.y[base] != 1) fail("Ruta usa un centro no abierto");
+        const bool direct = base == ProblemParams::depot;
+        if (!direct && s.y[base] != 1) fail("Ruta usa un centro no abierto");
 
         VECTOR<bool> seen(N, false);
         int current = base;
@@ -79,7 +81,6 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
             if (++visits[next][milk] != 1) fail("Recoleccion duplicada de cliente/tipo");
             if (s.z[next][milk] != base) fail("Asignacion z incompatible con base");
             load += amount;
-            storage[base][milk] += amount;
             e.delivered[milk] += amount;
             current = next;
         }
@@ -89,6 +90,7 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
                 fail("Arcos huerfanos fuera del circuito principal");
         if (load > ProblemParams::capacity(k) + eps)
             fail("Capacidad del vehiculo excedida");
+        if (!direct) storage[base][milk] += load;
     }
     for (int i = 0; i < N; ++i) {
         for (int m = 0; m < M; ++m) {
