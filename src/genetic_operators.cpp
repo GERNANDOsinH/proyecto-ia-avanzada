@@ -162,7 +162,7 @@ std::optional<solution> genetic::mutate(const solution& parent, std::mt19937& rn
         solution candidate;
         try {
             candidate = routing::build(state);
-        } catch (const std::invalid_argument&) { // Propuesta invalida: rechazar, no interrumpir EA.
+        } catch (const std::invalid_argument&) {
             continue;
         }
         if (std::isfinite(candidate.costo) &&
