@@ -1,0 +1,1001 @@
+Instancia: 38.mccp
+
+================================
+Semilla: 42
+generacion mejor_costo tiempo_segundos
+0 482 4.0000000000000001e-08
+10 304 0.010732609000000001
+20 294 0.017651706
+30 292 0.029990308
+40 292 0.046578584999999999
+50 292 0.053360322000000002
+56 292 0.057331190999999997
+
+RESULTADOS
+Costo total: 292
+Costo transporte: 292
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 2 -> 21 -> 34 -> 1 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 28 -> 31 -> 32 -> 24 -> 23 -> 35 -> 7 -> 8 -> 12 -> 9 -> 11 -> 1000
+Vehiculo 3: tipo 1, centro 39 | 39 -> 5 -> 18 -> 17 -> 39
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 3 -> 13 -> 27 -> 25 -> 16 -> 26 -> 6 -> 19 -> 30 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 37 -> 36 -> 4 -> 38 -> 14 -> 22 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 43
+generacion mejor_costo tiempo_segundos
+0 458 2e-08
+10 288 0.0077327230000000004
+20 280 0.014761346999999999
+30 280 0.026210258
+40 280 0.037105825000000002
+48 280 0.055613436000000002
+
+RESULTADOS
+Costo total: 280
+Costo transporte: 280
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 2 -> 26 -> 22 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 7 -> 11 -> 12 -> 8 -> 9 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 17 -> 5 -> 30 -> 19 -> 1 -> 6 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 37 -> 38 -> 4 -> 14 -> 21 -> 34 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 44
+generacion mejor_costo tiempo_segundos
+0 462 2.9999999999999997e-08
+10 310 0.0079893080000000005
+20 295 0.014853872000000001
+30 295 0.021615270999999998
+40 294 0.028261863000000002
+50 291 0.035020626999999999
+60 291 0.041742992
+70 290 0.048564364999999998
+80 290 0.055343738000000003
+90 290 0.062127028000000001
+100 290 0.06882125
+
+RESULTADOS
+Costo total: 290
+Costo transporte: 290
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 16 -> 26 -> 2 -> 34 -> 1 -> 21 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 24 -> 23 -> 35 -> 7 -> 11 -> 12 -> 8 -> 9 -> 1000
+Vehiculo 3: tipo 1, centro 39 | 39 -> 5 -> 30 -> 17 -> 39
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 6 -> 19 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 38 -> 37 -> 4 -> 36 -> 14 -> 22 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 45
+generacion mejor_costo tiempo_segundos
+0 469 2e-08
+10 289 0.0074445199999999996
+20 286 0.015022010000000001
+30 281 0.02171004
+40 279 0.028429109000000001
+50 278 0.035084217000000001
+60 276 0.041935566000000001
+70 276 0.048856996999999999
+80 276 0.055652
+90 276 0.062272353000000003
+
+RESULTADOS
+Costo total: 276
+Costo transporte: 276
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 16 -> 38 -> 36 -> 4 -> 22 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 31 -> 28 -> 32 -> 24 -> 23 -> 35 -> 11 -> 8 -> 9 -> 12 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 41 | 41 -> 34 -> 21 -> 26 -> 2 -> 1 -> 41
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 14 -> 6 -> 19 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 46
+generacion mejor_costo tiempo_segundos
+0 482 2e-08
+10 289 0.0077341759999999997
+20 286 0.014427937
+30 286 0.021394915
+40 282 0.028300987
+50 280 0.035115787000000002
+60 277 0.042124071999999999
+70 277 0.049351301
+80 277 0.056176951000000003
+86 277 0.060304396000000003
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 16 -> 22 -> 26 -> 2 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 23 -> 24 -> 35 -> 11 -> 9 -> 8 -> 12 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 39 | 39 -> 5 -> 18 -> 17 -> 39
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 38 -> 4 -> 37 -> 36 -> 14 -> 21 -> 34 -> 1 -> 6 -> 19 -> 30 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 47
+generacion mejor_costo tiempo_segundos
+0 474 2.9999999999999997e-08
+10 307 0.0073314859999999999
+20 288 0.013983438000000001
+30 288 0.020789710999999999
+40 284 0.027340562999999998
+50 283 0.033904508999999999
+60 281 0.040405455999999999
+70 281 0.047234582999999997
+80 281 0.054125476999999998
+83 281 0.056110856000000001
+
+RESULTADOS
+Costo total: 281
+Costo transporte: 281
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 41 | 41 -> 1 -> 37 -> 4 -> 38 -> 36 -> 14 -> 41
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 23 -> 24 -> 35 -> 7 -> 11 -> 9 -> 12 -> 8 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 16 -> 26 -> 2 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 22 -> 21 -> 34 -> 6 -> 19 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 48
+generacion mejor_costo tiempo_segundos
+0 475 2e-08
+10 285 0.0073533870000000003
+20 278 0.014347466
+30 278 0.021140695000000001
+40 278 0.02802166
+46 278 0.032101473999999998
+
+RESULTADOS
+Costo total: 278
+Costo transporte: 278
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 40 | 40 -> 6 -> 1 -> 2 -> 34 -> 19 -> 40
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 28 -> 23 -> 24 -> 7 -> 8 -> 9 -> 12 -> 11 -> 35 -> 32 -> 31 -> 20 -> 29 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 22 -> 14 -> 4 -> 38 -> 16 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 36 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 49
+generacion mejor_costo tiempo_segundos
+0 480 2e-08
+10 296 0.0072791660000000001
+20 283 0.01383624
+30 281 0.020614651000000001
+40 281 0.027294426
+50 281 0.034258246999999999
+60 280 0.040892525999999998
+70 280 0.047663713000000003
+80 277 0.054488140999999997
+90 277 0.061381399000000003
+100 277 0.068179928000000001
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 39 | 39 -> 17 -> 18 -> 5 -> 39
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 31 -> 28 -> 32 -> 23 -> 24 -> 35 -> 12 -> 8 -> 9 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 2 -> 26 -> 16 -> 22 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 36 -> 38 -> 4 -> 14 -> 21 -> 34 -> 1 -> 6 -> 19 -> 30 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 50
+generacion mejor_costo tiempo_segundos
+0 471 2e-08
+10 292 0.007453566
+20 280 0.0142598
+30 278 0.021288643999999999
+40 278 0.028120665999999999
+50 278 0.034972275999999997
+57 278 0.039865046000000001
+
+RESULTADOS
+Costo total: 278
+Costo transporte: 278
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 22 -> 16 -> 4 -> 37 -> 38 -> 14 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 31 -> 32 -> 35 -> 7 -> 11 -> 9 -> 12 -> 8 -> 24 -> 23 -> 28 -> 20 -> 29 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 6 -> 34 -> 2 -> 1 -> 19 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 51
+generacion mejor_costo tiempo_segundos
+0 459 2e-08
+10 296 0.0072210970000000001
+20 287 0.014010119
+30 284 0.020749175000000002
+40 280 0.027496969
+50 277 0.034341705
+60 277 0.041054441999999997
+70 277 0.047670848000000002
+79 277 0.053720282000000001
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 40 | 40 -> 19 -> 34 -> 2 -> 1 -> 6 -> 40
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 7 -> 11 -> 9 -> 8 -> 12 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 22 -> 16 -> 4 -> 38 -> 14 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 37 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 52
+generacion mejor_costo tiempo_segundos
+0 487 2.9999999999999997e-08
+10 305 0.0074119470000000003
+20 293 0.014505954
+30 289 0.021197311
+40 281 0.027933392000000001
+50 277 0.034638395000000002
+60 277 0.041576788000000003
+70 277 0.048417957999999997
+78 277 0.053785213999999998
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 22 -> 14 -> 38 -> 4 -> 36 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 23 -> 24 -> 35 -> 7 -> 11 -> 8 -> 12 -> 9 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 6 -> 34 -> 2 -> 1 -> 19 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 53
+generacion mejor_costo tiempo_segundos
+0 454 2e-08
+10 282 0.0073781439999999997
+20 277 0.014194968000000001
+30 276 0.020727364000000002
+40 276 0.027377763999999999
+50 276 0.034326506999999999
+56 276 0.038403987000000001
+
+RESULTADOS
+Costo total: 276
+Costo transporte: 276
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 22 -> 16 -> 4 -> 38 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 7 -> 11 -> 9 -> 8 -> 12 -> 1000
+Vehiculo 3: tipo 1, centro 41 | 41 -> 2 -> 26 -> 21 -> 34 -> 1 -> 41
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 37 -> 14 -> 19 -> 6 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 54
+generacion mejor_costo tiempo_segundos
+0 466 2e-08
+10 304 0.00727562
+20 281 0.013954884000000001
+30 280 0.021133841
+40 277 0.027852409000000002
+50 276 0.034733354000000001
+60 276 0.041354899000000001
+70 276 0.047997934999999999
+78 276 0.053486971000000001
+
+RESULTADOS
+Costo total: 276
+Costo transporte: 276
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 14 -> 38 -> 36 -> 4 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 31 -> 28 -> 32 -> 23 -> 24 -> 35 -> 7 -> 11 -> 8 -> 9 -> 12 -> 1000
+Vehiculo 3: tipo 1, centro 41 | 41 -> 2 -> 26 -> 21 -> 34 -> 1 -> 41
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 22 -> 6 -> 19 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 55
+generacion mejor_costo tiempo_segundos
+0 452 2e-08
+10 282 0.007462944
+20 280 0.014256243
+30 280 0.020977506
+40 280 0.027605764000000001
+41 280 0.028285317000000001
+
+RESULTADOS
+Costo total: 280
+Costo transporte: 280
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 39 | 39 -> 5 -> 17 -> 30 -> 19 -> 1 -> 6 -> 39
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 24 -> 23 -> 35 -> 11 -> 9 -> 12 -> 8 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 22 -> 16 -> 26 -> 2 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 4 -> 38 -> 36 -> 37 -> 14 -> 21 -> 34 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 56
+generacion mejor_costo tiempo_segundos
+0 484 2e-08
+10 286 0.0073544989999999996
+20 278 0.014002284
+30 277 0.020810321
+40 277 0.027756388
+50 277 0.034595895000000002
+55 277 0.037818209999999998
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 22 -> 14 -> 4 -> 38 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 7 -> 11 -> 12 -> 8 -> 9 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 6 -> 1 -> 34 -> 2 -> 19 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 37 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 57
+generacion mejor_costo tiempo_segundos
+0 451 2e-08
+10 298 0.010241751
+20 278 0.017074285000000002
+30 276 0.023809022999999999
+40 276 0.030547128
+50 276 0.037343093000000001
+58 276 0.042826968999999999
+
+RESULTADOS
+Costo total: 276
+Costo transporte: 276
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 41 | 41 -> 34 -> 21 -> 26 -> 2 -> 1 -> 41
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 11 -> 12 -> 8 -> 9 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 16 -> 4 -> 38 -> 37 -> 22 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 14 -> 6 -> 19 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 58
+generacion mejor_costo tiempo_segundos
+0 461 2e-08
+10 293 0.0073625749999999997
+20 283 0.014139773
+30 276 0.020951718000000001
+40 276 0.027540851000000002
+50 276 0.034362374000000001
+56 276 0.041081273000000001
+
+RESULTADOS
+Costo total: 276
+Costo transporte: 276
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 14 -> 36 -> 38 -> 4 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 24 -> 23 -> 35 -> 8 -> 12 -> 9 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 41 | 41 -> 21 -> 26 -> 2 -> 34 -> 1 -> 41
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 22 -> 19 -> 6 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 59
+generacion mejor_costo tiempo_segundos
+0 466 2e-08
+10 291 0.012866468000000001
+20 279 0.022592476
+30 278 0.029198331000000001
+40 277 0.036024281999999998
+50 277 0.042603066000000002
+60 277 0.049343576
+70 277 0.056430058999999998
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 22 -> 16 -> 38 -> 4 -> 14 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 31 -> 28 -> 32 -> 24 -> 23 -> 35 -> 12 -> 9 -> 8 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 19 -> 34 -> 2 -> 1 -> 6 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 36 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 60
+generacion mejor_costo tiempo_segundos
+0 456 2e-08
+10 286 0.0074496390000000001
+20 281 0.014402458999999999
+30 280 0.021044081999999999
+40 280 0.027600033
+50 279 0.034490515999999999
+60 279 0.041251142999999997
+70 277 0.047975021999999999
+80 277 0.054828675
+90 277 0.062029053000000001
+98 277 0.067365220000000003
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 22 -> 14 -> 38 -> 4 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 28 -> 31 -> 32 -> 24 -> 23 -> 35 -> 11 -> 12 -> 9 -> 8 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 19 -> 2 -> 34 -> 1 -> 6 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 36 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 61
+generacion mejor_costo tiempo_segundos
+0 454 2e-08
+10 286 0.0089336720000000001
+20 285 0.020525002000000001
+30 277 0.029288030999999999
+40 277 0.039782350000000001
+50 277 0.051481684
+56 277 0.055950724
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 40 | 40 -> 19 -> 2 -> 34 -> 1 -> 6 -> 40
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 23 -> 24 -> 35 -> 7 -> 8 -> 12 -> 9 -> 11 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 22 -> 14 -> 4 -> 36 -> 38 -> 16 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 62
+generacion mejor_costo tiempo_segundos
+0 472 2e-08
+10 295 0.0092827810000000004
+20 284 0.050136103000000001
+30 274 0.059420817000000001
+40 274 0.068355180000000001
+50 273 0.080007375000000006
+60 273 0.091380112999999999
+70 273 0.101780233
+79 273 0.109470176
+
+RESULTADOS
+Costo total: 273
+Costo transporte: 273
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 40
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 40 | 40 -> 30 -> 17 -> 6 -> 2 -> 21 -> 34 -> 1 -> 19 -> 40
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 8 -> 9 -> 12 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 39 | 39 -> 33 -> 10 -> 15 -> 18 -> 5 -> 39
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 38 -> 37 -> 4 -> 14 -> 16 -> 26 -> 22 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 63
+generacion mejor_costo tiempo_segundos
+0 481 2.9999999999999997e-08
+10 301 0.0073926310000000002
+20 284 0.014160292
+30 276 0.023443182999999999
+40 276 0.030116925999999999
+50 276 0.036813502999999997
+60 276 0.043565945000000002
+
+RESULTADOS
+Costo total: 276
+Costo transporte: 276
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 41 | 41 -> 34 -> 2 -> 26 -> 21 -> 1 -> 41
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 7 -> 9 -> 8 -> 12 -> 11 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 14 -> 36 -> 38 -> 4 -> 16 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 22 -> 6 -> 19 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 64
+generacion mejor_costo tiempo_segundos
+0 463 2.9999999999999997e-08
+10 299 0.0075698650000000003
+20 298 0.014219363
+30 293 0.021042238000000001
+40 292 0.027816351
+50 291 0.034600313000000001
+60 291 0.041403912000000001
+70 291 0.048224492000000001
+77 291 0.053023646000000001
+
+RESULTADOS
+Costo total: 291
+Costo transporte: 291
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 39 | 39 -> 17 -> 18 -> 5 -> 39
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 28 -> 31 -> 32 -> 23 -> 24 -> 35 -> 8 -> 9 -> 12 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 2 -> 26 -> 16 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 36 -> 21 -> 34 -> 1 -> 6 -> 19 -> 30 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 37 -> 4 -> 38 -> 14 -> 22 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 65
+generacion mejor_costo tiempo_segundos
+0 472 2.9999999999999997e-08
+10 297 0.0074547379999999998
+20 291 0.014861266
+30 278 0.021722452999999999
+40 278 0.028513137000000001
+50 277 0.035342343999999998
+60 277 0.042097672000000003
+70 277 0.048925977000000002
+74 277 0.051673877
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 14 -> 4 -> 38 -> 16 -> 22 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 31 -> 28 -> 32 -> 24 -> 23 -> 35 -> 11 -> 9 -> 8 -> 12 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 6 -> 34 -> 2 -> 1 -> 19 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 36 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 66
+generacion mejor_costo tiempo_segundos
+0 443 2e-08
+10 295 0.0073999749999999996
+20 287 0.013978849
+30 284 0.02065111
+40 280 0.027213432999999999
+50 280 0.034209865999999998
+60 280 0.041056686000000002
+64 280 0.043584629999999999
+
+RESULTADOS
+Costo total: 280
+Costo transporte: 280
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 16 -> 22 -> 26 -> 2 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 29 -> 20 -> 28 -> 31 -> 32 -> 24 -> 23 -> 35 -> 12 -> 8 -> 9 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 40 | 40 -> 1 -> 6 -> 17 -> 5 -> 30 -> 40
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 4 -> 37 -> 38 -> 14 -> 21 -> 34 -> 19 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 3 -> 25 -> 27 -> 13 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 67
+generacion mejor_costo tiempo_segundos
+0 470 2.9999999999999997e-08
+10 281 0.0077483730000000002
+20 277 0.014932931999999999
+30 277 0.021600483
+40 277 0.028555047
+42 277 0.029859009999999998
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 40 | 40 -> 6 -> 1 -> 34 -> 2 -> 19 -> 40
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 24 -> 23 -> 35 -> 9 -> 8 -> 12 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 14 -> 38 -> 4 -> 36 -> 16 -> 22 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 68
+generacion mejor_costo tiempo_segundos
+0 458 2.9999999999999997e-08
+10 284 0.0073497600000000003
+20 281 0.014048962
+30 280 0.020694451999999999
+40 280 0.027543295999999998
+50 278 0.034375068000000002
+60 278 0.040967537999999998
+70 277 0.047582631
+80 277 0.054386059
+90 277 0.061348117000000001
+99 277 0.067344110999999998
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 40 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 40 | 40 -> 19 -> 34 -> 2 -> 1 -> 6 -> 40
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 24 -> 23 -> 35 -> 12 -> 8 -> 9 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 42 | 42 -> 22 -> 14 -> 4 -> 37 -> 38 -> 16 -> 42
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 36 -> 26 -> 21 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 69
+generacion mejor_costo tiempo_segundos
+0 486 2.9999999999999997e-08
+10 282 0.0075508700000000003
+20 281 0.014539827999999999
+30 277 0.021320644
+40 277 0.028040314
+50 277 0.035039602000000003
+60 276 0.041805169000000003
+70 276 0.048521092000000002
+80 276 0.055389233000000003
+81 276 0.056085438000000001
+
+RESULTADOS
+Costo total: 276
+Costo transporte: 276
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 41 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 22 -> 14 -> 38 -> 4 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 24 -> 23 -> 35 -> 7 -> 11 -> 9 -> 12 -> 8 -> 1000
+Vehiculo 3: tipo 1, centro 41 | 41 -> 1 -> 2 -> 26 -> 21 -> 34 -> 41
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 36 -> 6 -> 19 -> 30 -> 17 -> 5 -> 18 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 70
+generacion mejor_costo tiempo_segundos
+0 466 2e-08
+10 294 0.0073752979999999997
+20 280 0.014207821000000001
+30 273 0.021108814
+40 273 0.027904548000000001
+50 273 0.034768319999999998
+55 273 0.038063542999999998
+
+RESULTADOS
+Costo total: 273
+Costo transporte: 273
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 40
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 40 | 40 -> 6 -> 1 -> 21 -> 2 -> 34 -> 19 -> 17 -> 30 -> 40
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 31 -> 28 -> 32 -> 23 -> 24 -> 35 -> 7 -> 8 -> 12 -> 9 -> 11 -> 1000
+Vehiculo 3: tipo 1, centro 39 | 39 -> 5 -> 18 -> 15 -> 10 -> 33 -> 39
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 37 -> 4 -> 36 -> 38 -> 16 -> 14 -> 26 -> 22 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso
+
+================================
+Semilla: 71
+generacion mejor_costo tiempo_segundos
+0 469 2e-08
+10 304 0.0076645250000000002
+20 280 0.014428758999999999
+30 280 0.021349729000000001
+40 279 0.028011791000000001
+50 277 0.034814348000000002
+60 277 0.041474865999999999
+70 277 0.048072877
+76 277 0.052001756000000003
+
+RESULTADOS
+Costo total: 277
+Costo transporte: 277
+Penalizacion demanda: 0
+Factible: Si
+
+Demanda recolectada:
+Tipo 1: 71736 / 71736
+Tipo 2: 9258 / 9258
+Tipo 3: 0 / 0
+
+SOLUCION
+Centros de acopio instalados: 39 42
+Rutas de los vehiculos:
+Vehiculo 1: tipo 1, centro 42 | 42 -> 2 -> 26 -> 22 -> 16 -> 42
+Vehiculo 2: tipo 2, deposito 1000 | 1000 -> 20 -> 29 -> 28 -> 31 -> 32 -> 24 -> 23 -> 35 -> 12 -> 8 -> 9 -> 11 -> 7 -> 1000
+Vehiculo 3: tipo 1, centro 39 | 39 -> 17 -> 18 -> 5 -> 39
+Vehiculo 4: tipo 1, deposito 1000 | 1000 -> 4 -> 37 -> 38 -> 36 -> 14 -> 21 -> 34 -> 1 -> 19 -> 6 -> 30 -> 33 -> 10 -> 15 -> 1000
+Vehiculo 5: tipo 1, deposito 1000 | 1000 -> 13 -> 27 -> 25 -> 3 -> 1000
+Vehiculo 6: Sin uso

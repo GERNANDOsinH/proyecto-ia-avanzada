@@ -48,20 +48,15 @@ const solution& IslandEA::best_ref() const {
     return *best;
 }
 
-void IslandEA::run_impl(int logEvery) {
-    std::ofstream log;
-    if (logEvery > 0) {
-        log.open("convergencia.txt");
-        if (!log) throw std::runtime_error("No se pudo crear convergencia.txt");
-        log << "generacion mejor_costo tiempo_segundos\n" << std::setprecision(17);
-    }
+void IslandEA::run_impl(int logEvery, std::ostream* log) {
+    if (log) *log << "generacion mejor_costo tiempo_segundos\n";
     const auto start = std::chrono::steady_clock::now();
     auto record = [&](int generation) {
-        if (!log.is_open()) return;
+        if (!log) return;
         const auto time = std::chrono::duration<double>(
             std::chrono::steady_clock::now() - start).count();
-        log << generation << ' ' << best_ref().costo << ' ' << time << '\n';
-        if (!log) throw std::runtime_error("Error escribiendo convergencia.txt");
+        *log << generation << ' ' << best_ref().costo << ' ' << time << '\n';
+        if (!*log) throw std::runtime_error("Error escribiendo la convergencia");
     };
     record(0);
     double best = best_ref().costo;
@@ -79,9 +74,19 @@ void IslandEA::run_impl(int logEvery) {
     }
 }
 
-void IslandEA::run() { run_impl(0); }
+void IslandEA::run() { run_impl(0, nullptr); }
 void IslandEA::run(int step) {
     if (step <= 0) throw std::invalid_argument("Paso de registro debe ser positivo");
-    run_impl(step);
+    std::ofstream log("convergencia.txt");
+    if (!log) throw std::runtime_error("No se pudo crear convergencia.txt");
+    run(step, log);
+    log.close();
+    if (!log) throw std::runtime_error("Error cerrando convergencia.txt");
+}
+void IslandEA::run(int step, std::ostream& log) {
+    if (step <= 0) throw std::invalid_argument("Paso de registro debe ser positivo");
+    const auto precision = log.precision(17);
+    run_impl(step, &log);
+    log.precision(precision);
 }
 solution IslandEA::getGlobalBest() const { return best_ref(); }

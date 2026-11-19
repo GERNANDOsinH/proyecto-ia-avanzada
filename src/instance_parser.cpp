@@ -156,7 +156,6 @@ ProblemInstance parse_instance_structured(const std::string& path) {
     p.d.assign(p.N, VECTOR<double>(p.N, 0.0));
     std::set<int> readFarms;
     bool depotSeen = false;
-    VECTOR<double> totals(p.M, 0.0);
     for (const auto& row : rows(section(text, "qu"))) {
         if (row.size() != 2 && row.size() != 3)
             throw std::runtime_error("Fila qu invalida");
@@ -174,7 +173,6 @@ ProblemInstance parse_instance_structured(const std::string& path) {
         const int quality = integer(row[2]);
         if (quality < 1 || quality > p.M) throw std::runtime_error("Calidad invalida");
         p.q[index.at(id)][quality - 1] = amount;
-        totals[quality - 1] += amount;
     }
     if (!depotSeen || readFarms.size() != farms.size())
         throw std::runtime_error("Produccion incompleta");
@@ -184,11 +182,9 @@ ProblemInstance parse_instance_structured(const std::string& path) {
         demandValues.insert(demandValues.end(), row.begin(), row.end());
     if (demandValues.size() != static_cast<std::size_t>(p.M))
         throw std::runtime_error("Demanda P incompleta");
+    // P es una meta independiente de la oferta; el evaluador penaliza el faltante.
     for (int m = 0; m < p.M; ++m) {
-        const double demand = number(demandValues[m]);
-        if (std::abs(demand - totals[m]) > 1e-6)
-            throw std::runtime_error("P no coincide con produccion de calidad");
-        p.D.push_back(demand);
+        p.D.push_back(number(demandValues[m]));
     }
 
     std::set<int> readCenters;
