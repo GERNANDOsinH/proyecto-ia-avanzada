@@ -1,2 +1,2 @@
-core_tests 1 0.0646819
+core_tests 1 0.075733
 ---

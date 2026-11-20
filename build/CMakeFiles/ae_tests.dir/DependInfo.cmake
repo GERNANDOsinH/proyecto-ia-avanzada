@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/tests/test_main.cpp" "CMakeFiles/ae_tests.dir/tests/test_main.cpp.o" "gcc" "CMakeFiles/ae_tests.dir/tests/test_main.cpp.o.d"
+  "/home/fhernand/Downloads/proyecto-ia-avanzada/tests/test_main.cpp" "CMakeFiles/ae_tests.dir/tests/test_main.cpp.o" "gcc" "CMakeFiles/ae_tests.dir/tests/test_main.cpp.o.d"
   "" "ae_tests" "gcc" "CMakeFiles/ae_tests.dir/link.d"
   )
 

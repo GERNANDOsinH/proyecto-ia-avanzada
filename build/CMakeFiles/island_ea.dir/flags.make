@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada/include -I/home/fhernand/Downloads/proyecto-ia-avanzada-rutas-directas/proyecto-ia-avanzada
+CXX_INCLUDES = -I/home/fhernand/Downloads/proyecto-ia-avanzada/include -I/home/fhernand/Downloads/proyecto-ia-avanzada
 
 CXX_FLAGS = -O3 -DNDEBUG -Wall -Wextra -Wpedantic -fopenmp
 
