@@ -19,7 +19,7 @@ namespace {
 namespace fs = std::filesystem;
 constexpr unsigned int cantidadSemillas = 30;
 const fs::path carpetaInstancias = "instances";
-const fs::path carpetaResultados = "resultados/ejecuciones";
+const fs::path carpetaResultados = "resultados";
 
 // Lee un valor desde la terminal.
 // Enter conserva el valor predeterminado.
