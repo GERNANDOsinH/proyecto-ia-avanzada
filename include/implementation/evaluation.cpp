@@ -5,13 +5,20 @@
 Evaluation evaluate_solution(const solution& s, bool explain) {
     constexpr double eps = 1e-9;
     Evaluation e;
-    const int N = ProblemParams::N, M = ProblemParams::M, K = ProblemParams::K;
-    e.delivered.assign(M, 0.0);
+
+    const int N = ProblemParams::N;
+    const int M = ProblemParams::M;
+    const int K = ProblemParams::K;
+
+    e.delivered.assign(M, 0.0); // Se inicializa la solución con 0 entrega
+
+    // Función lambda, detecta si es factible y de ser posible almacena el motivo.
     auto fail = [&](const char* why) {
         e.feasible = false;
         if (explain) e.violations.emplace_back(why);
     };
 
+    // Verifica que las dimensiones sean válidas
     if (N <= 0 || M <= 0 || K < 0 || static_cast<int>(s.y.size()) != N ||
         static_cast<int>(s.w.size()) != K || static_cast<int>(s.b.size()) != K ||
         static_cast<int>(s.ruta.size()) != K || static_cast<int>(s.z.size()) != N) {
@@ -26,7 +33,9 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
         if (static_cast<int>(s.z[i].size()) != M) {
             fail("Dimension de asignaciones invalida"); return e;
         }
-
+    
+    // Acá termina la comprobación de dimensiones.
+    
     int centers = 0;
     for (int i = 0; i < N; ++i) {
         if (s.y[i] != 0 && s.y[i] != 1) fail("y no es binaria");
@@ -43,16 +52,20 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
     for (int k = 0; k < K; ++k) {
         const int milk = s.w[k], base = s.b[k];
         bool hasEdges = false;
+        // Verifica que se va a nodos dentro del dominio.
         for (int next : s.ruta[k]) {
             if (next < -1 || next >= N) fail("Arco fuera de rango");
             if (next != -1) hasEdges = true;
         }
         if (milk == -1 && base == -1 && !hasEdges) continue;
+        // Verifica que un vehiculo transporta un tipo de leche inválida.
         if (milk < 0 || milk >= M || base < 0 || base >= N || !hasEdges) {
             fail("Vehiculo inactivo o base/tipo incoherente");
             continue;
         }
         const bool direct = base == ProblemParams::depot;
+        
+        // Verifica que una ruta no use un centro de acopio que no este abierto.
         if (!direct && s.y[base] != 1) fail("Ruta usa un centro no abierto");
 
         VECTOR<bool> seen(N, false);
@@ -64,18 +77,19 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
             seen[current] = true;
             int next = s.ruta[k][current];
             if (next < 0 || next >= N) { fail("Ruta no cerrada"); break; }
-            e.transportCost += ProblemParams::d[current][next];
-            if (!ProblemParams::edge_allowed(current, next)) fail("Arco excede maxR");
+            e.transportCost += ProblemParams::d[current][next]; // Se agrega a la función objetivo el coste por usar una ruta.
+            if (!ProblemParams::edge_allowed(current, next)) fail("Arco excede maxR"); // Detección movimiento inválido.
             if (next == base) {
-                if (current == base) fail("Ruta vacia con bucle propio");
+                if (current == base) fail("Ruta vacia con bucle propio"); // Detección la ruta dejo de avanzar.
                 closed = true;
                 break;
             }
+            // Se detecta que el vehiculo volvio prematuramente al deposito.
             if (next == ProblemParams::depot && next != base) {
                 fail("Ruta pasa por el deposito como cliente");
                 break;
             }
-            if (next == base || seen[next]) { fail("Nodo repetido en ruta"); break; }
+            if (next == base || seen[next]) { fail("Nodo repetido en ruta"); break; } // Detección nodo repetido en la ruta.
             const double amount = ProblemParams::q[next][milk];
             if (amount <= eps) fail("Cliente sin produccion del tipo indicado");
             if (++visits[next][milk] != 1) fail("Recoleccion duplicada de cliente/tipo");

@@ -1,21 +1,23 @@
 CMAKE ?= cmake
+CTEST ?= ctest
 BUILD_DIR ?= build
+CMAKE_ARGS ?=
 
 .PHONY: all configure build test benchmark clean
 
 all: build
 
 configure:
-	$(CMAKE) -S . -B $(BUILD_DIR)
+	$(CMAKE) -S . -B "$(BUILD_DIR)" $(CMAKE_ARGS)
 
 build: configure
-	$(CMAKE) --build $(BUILD_DIR)
+	+$(CMAKE) --build "$(BUILD_DIR)"
 
 test: build
-	$(CMAKE) --build $(BUILD_DIR) --target test
+	cd "$(BUILD_DIR)" && $(CTEST) --output-on-failure
 
 benchmark: build
-	./$(BUILD_DIR)/ae_benchmark
+	"$(abspath $(BUILD_DIR))/ae_benchmark"
 
 clean:
-	$(CMAKE) -E rm -rf $(BUILD_DIR)
+	$(CMAKE) -E remove_directory "$(BUILD_DIR)"

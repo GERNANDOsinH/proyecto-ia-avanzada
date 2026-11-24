@@ -5,14 +5,14 @@ option(AE_OPENMP "Habilitar paralelismo entre islas" ON)
 option(AE_SANITIZERS "Habilitar AddressSanitizer y UndefinedBehaviorSanitizer" OFF)
 
 add_library(island_ea STATIC
-    src/problem.cpp
-    src/instance_parser.cpp
-    src/evaluation.cpp
-    src/routing.cpp
-    src/grasp.cpp
-    src/genetic_operators.cpp
-    src/island.cpp
-    src/island_ea.cpp
+    include/implementation/problem.cpp
+    include/implementation/instance_parser.cpp
+    include/implementation/evaluation.cpp
+    include/implementation/routing.cpp
+    include/implementation/grasp.cpp
+    include/implementation/genetic_operators.cpp
+    include/implementation/island.cpp
+    include/implementation/island_ea.cpp
 )
 target_compile_features(island_ea PUBLIC cxx_std_17)
 target_include_directories(island_ea PUBLIC
@@ -31,8 +31,8 @@ if(AE_SANITIZERS AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(island_ea PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
     target_link_options(island_ea PUBLIC -fsanitize=address,undefined)
 endif()
-add_executable(ae_demo examples/main.cpp)
-target_link_libraries(ae_demo PRIVATE island_ea)
+add_executable(algorithm main/main.cpp)
+target_link_libraries(algorithm PRIVATE island_ea)
 enable_testing()
 add_executable(ae_tests tests/test_main.cpp)
 target_link_libraries(ae_tests PRIVATE island_ea)

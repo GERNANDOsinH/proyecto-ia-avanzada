@@ -1,7 +1,8 @@
 #pragma once
 
-#include "ae/solution.hpp"
+#include "solution.hpp"
 #include <string>
+#include <limits>
 
 struct Evaluation {
     double transportCost = 0.0;

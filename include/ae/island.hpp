@@ -1,5 +1,6 @@
 #pragma once
-#include "ae/genetic_operators.hpp"
+#include "genetic_operators.hpp"
+#include <random>
 
 class Island {
 protected:

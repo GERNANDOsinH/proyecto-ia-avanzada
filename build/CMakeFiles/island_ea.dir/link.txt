@@ -1,2 +1,0 @@
-/usr/bin/ar qc libisland_ea.a CMakeFiles/island_ea.dir/src/problem.cpp.o CMakeFiles/island_ea.dir/src/instance_parser.cpp.o CMakeFiles/island_ea.dir/src/evaluation.cpp.o CMakeFiles/island_ea.dir/src/routing.cpp.o CMakeFiles/island_ea.dir/src/grasp.cpp.o CMakeFiles/island_ea.dir/src/genetic_operators.cpp.o CMakeFiles/island_ea.dir/src/island.cpp.o CMakeFiles/island_ea.dir/src/island_ea.cpp.o
-/usr/bin/ranlib libisland_ea.a
