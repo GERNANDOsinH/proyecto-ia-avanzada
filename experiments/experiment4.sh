@@ -3,7 +3,7 @@
 set -e
 
 # Parámetros de ejecución
-INSTANCIA="472-9.mccp"
+INSTANCIA="472-12.mccp"
 ISLAS=4
 POBLACION=20
 GENERACIONES=1000
@@ -21,7 +21,7 @@ mkdir -p resultados/experiment-mutate
 # Ejecutar algoritmo
 for seed in "${SEMILLAS[@]}"; do
     for mutate in "${MUTACION[@]}"; do
-        OUTPUT="resultados_472-9-${seed}-${mutate}"
+        OUTPUT="resultados_472-12-${seed}-${mutate}"
 
         echo "Ejecutando semilla: $seed"
 

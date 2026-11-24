@@ -3,7 +3,7 @@
 set -e
 
 # Parámetros de ejecución
-INSTANCIA="472-11.mccp"
+INSTANCIA="472-12.mccp"
 ISLAS=({2..16})
 POBLACION=20
 GENERACIONES=1000
@@ -21,7 +21,7 @@ mkdir -p resultados/experiment-islands
 # Ejecutar algoritmo
 for seed in "${SEMILLAS[@]}"; do
     for island in "${ISLAS[@]}"; do
-        OUTPUT="resultados_472-11-${seed}-${island}"
+        OUTPUT="resultados_472-12-${seed}-${island}"
 
         echo "Ejecutando semilla: $seed"
 
