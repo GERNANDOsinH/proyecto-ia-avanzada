@@ -1,0 +1,42 @@
+#!/bin/bash
+
+set -e
+
+# Parámetros de ejecución
+INSTANCIA="472-8.mccp"
+ISLAS=4
+POBLACION=20
+GENERACIONES=1000
+INTERVALO=({10..100..10})
+MIGRANTES=2
+MUTACION=0.1
+PATIENCE=30
+LOG_EVERY=50
+
+# Conjunto de semillas
+SEMILLAS=({1..50})
+
+mkdir -p resultados/experiment-interval
+
+# Ejecutar algoritmo
+for seed in "${SEMILLAS[@]}"; do
+    for interval in "${INTERVALO[@]}"; do
+        OUTPUT="resultados_472-8-${seed}-${interval}"
+
+        echo "Ejecutando semilla: $seed"
+
+        ./main "$INSTANCIA" "$OUTPUT" \
+            "$seed" \
+            "$ISLAS" \
+            "$POBLACION" \
+            "$GENERACIONES" \
+            "$interval" \
+            "$MIGRANTES" \
+            "$MUTACION" \
+            "$PATIENCE" \
+            "$LOG_EVERY"
+        mv "resultados/${OUTPUT}.csv" "resultados/experiment-interval/"
+    done
+done
+
+echo "Experimento 5 finalizado"

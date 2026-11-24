@@ -1,0 +1,42 @@
+#!/bin/bash
+
+set -e
+
+# Parámetros de ejecución
+INSTANCIA="472-9.mccp"
+ISLAS=4
+POBLACION=20
+GENERACIONES=1000
+INTERVALO=10
+MIGRANTES=2
+MUTACION=(0.01 0.05 0.1 0.2 0.3 0.4 0.5 0.6)
+PATIENCE=30
+LOG_EVERY=50
+
+# Conjunto de semillas
+SEMILLAS=({1..50})
+
+mkdir -p resultados/experiment-mutate
+
+# Ejecutar algoritmo
+for seed in "${SEMILLAS[@]}"; do
+    for mutate in "${MUTACION[@]}"; do
+        OUTPUT="resultados_472-9-${seed}-${mutate}"
+
+        echo "Ejecutando semilla: $seed"
+
+        ./main "$INSTANCIA" "$OUTPUT" \
+            "$seed" \
+            "$ISLAS" \
+            "$POBLACION" \
+            "$GENERACIONES" \
+            "$INTERVALO" \
+            "$MIGRANTES" \
+            "$mutate" \
+            "$PATIENCE" \
+            "$LOG_EVERY"
+        mv "resultados/${OUTPUT}.csv" "resultados/experiment-mutate/"
+    done
+done
+
+echo "Experimento 4 finalizado"
