@@ -8,6 +8,7 @@
 #include <sstream>
 #include <iomanip>
 #include <stdexcept>
+#include <chrono>
 
 namespace fs = std::filesystem;
 
@@ -15,9 +16,9 @@ const fs::path carpetaResultados = "resultados";
 
 int main(int argc, char* argv[]) {
 
-    if (argc != 12) {
+    if (argc != 12 && argc != 13) {
         std::cerr << "Uso: " << argv[0]
-                  << " instancia output A B C D E F G patience logEvery\n";
+                  << " instancia output A B C D E F G patience logEvery [segundos]\n";
         return 1;
     }
 
@@ -69,7 +70,12 @@ int main(int argc, char* argv[]) {
         std::stringstream capturas;
 
         // Ejecutar algoritmo y registrar convergencia.
-        algoritmo.run(logEvery, capturas);
+        if (argc == 13) {
+            const auto tiempo = std::chrono::duration<double>(std::stod(argv[12]));
+            algoritmo.run(tiempo, logEvery, capturas);
+        } else {
+            algoritmo.run(logEvery, capturas);
+        }
 
         // Crear archivo CSV.
         std::ofstream archivo(rutaSalida);

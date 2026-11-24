@@ -4,6 +4,7 @@
 #include <cmath>
 #include <fstream>
 #include <iomanip>
+#include <limits>
 #include <stdexcept>
 
 IslandEA::IslandEA() {
@@ -48,30 +49,47 @@ const solution& IslandEA::best_ref() const {
     return *best;
 }
 
-void IslandEA::run_impl(int logEvery, std::ostream* log) {
+void IslandEA::run_impl(int logEvery, std::ostream* log,
+                        std::optional<std::chrono::duration<double>> maxTime) {
+    if (maxTime && (!std::isfinite(maxTime->count()) || maxTime->count() < 0.0))
+        throw std::invalid_argument("El tiempo debe ser finito y no negativo");
     if (log) *log << "generacion mejor_costo tiempo_segundos\n";
     const auto start = std::chrono::steady_clock::now();
+    auto timeExpired = [&] {
+        return maxTime && std::chrono::steady_clock::now() - start >= *maxTime;
+    };
+    int lastRecorded = -1;
     auto record = [&](int generation) {
         if (!log) return;
         const auto time = std::chrono::duration<double>(
             std::chrono::steady_clock::now() - start).count();
         *log << generation << ' ' << best_ref().costo << ' ' << time << '\n';
         if (!*log) throw std::runtime_error("Error escribiendo la convergencia");
+        lastRecorded = generation;
     };
     record(0);
     double best = best_ref().costo;
     int stagnant = 0;
-    for (int generation = 1; generation <= GeneticParams::C; ++generation) {
-        ejecutar_generacion(generation);
-        const double current = best_ref().costo;
-        if (current < best - 1e-9) { best = current; stagnant = 0; }
-        else ++stagnant;
-        const bool finishEarly = GeneticParams::patience > 0 &&
-            stagnant >= GeneticParams::patience;
+    int generation = 0;
+    while (maxTime ? !timeExpired() : generation < GeneticParams::C) {
+        if (generation == std::numeric_limits<int>::max())
+            throw std::overflow_error("Numero de generaciones fuera de rango");
+        ejecutar_generacion(++generation);
+        bool finishEarly = false;
+        if (!maxTime) {
+            const double current = best_ref().costo;
+            if (current < best - 1e-9) { best = current; stagnant = 0; }
+            else ++stagnant;
+            finishEarly = GeneticParams::patience > 0 &&
+                stagnant >= GeneticParams::patience;
+        }
         if (logEvery > 0 && (generation % logEvery == 0 ||
-            generation == GeneticParams::C || finishEarly)) record(generation);
+            (!maxTime && generation == GeneticParams::C) || finishEarly ||
+            timeExpired())) record(generation);
         if (finishEarly) break;
     }
+    // Registrar la ultima generacion completa aunque no coincida con el paso.
+    if (log && lastRecorded != generation) record(generation);
 }
 
 void IslandEA::run() { run_impl(0, nullptr); }
@@ -87,6 +105,20 @@ void IslandEA::run(int step, std::ostream& log) {
     if (step <= 0) throw std::invalid_argument("Paso de registro debe ser positivo");
     const auto precision = log.precision(17);
     run_impl(step, &log);
+    log.precision(precision);
+}
+void IslandEA::run(std::chrono::duration<double> maxTime) {
+    run_impl(0, nullptr, maxTime);
+}
+void IslandEA::run(std::chrono::duration<double> maxTime, int step, std::ostream& log) {
+    if (step <= 0) throw std::invalid_argument("Paso de registro debe ser positivo");
+    const auto precision = log.precision(17);
+    try {
+        run_impl(step, &log, maxTime);
+    } catch (...) {
+        log.precision(precision);
+        throw;
+    }
     log.precision(precision);
 }
 solution IslandEA::getGlobalBest() const { return best_ref(); }

@@ -9,6 +9,9 @@
 #include <cstdio>
 #include <fstream>
 #include <iostream>
+#include <sstream>
+#include <chrono>
+#include <stdexcept>
 
 namespace {
 void numeric_fixture(const std::string& file) {
@@ -96,6 +99,45 @@ int main() {
     assert(std::abs(evaluated.total() - best.costo) < 1e-9);
     for (int m=0; m<ProblemParams::M; ++m)
         assert(evaluated.delivered[m] >= ProblemParams::D[m] - 1e-9);
+
+    // Ejecucion temporal: incluso con C=0 y paciencia activa.
+    GeneticParams::C = 0;
+    GeneticParams::patience = 1;
+    IslandEA timedEA;
+    const double initialTimedCost = timedEA.getGlobalBest().costo;
+    std::stringstream zeroLog;
+    timedEA.run(std::chrono::milliseconds(0), 1000, zeroLog);
+    std::string header;
+    std::getline(zeroLog, header);
+    int generation;
+    double cost, seconds;
+    assert(zeroLog >> generation >> cost >> seconds);
+    assert(generation == 0 && cost == initialTimedCost);
+    assert(!(zeroLog >> generation >> cost >> seconds));
+    std::stringstream timedLog;
+    const auto timeStart = std::chrono::steady_clock::now();
+    timedEA.run(std::chrono::milliseconds(20), 1000, timedLog);
+    assert(std::chrono::steady_clock::now() - timeStart >= std::chrono::milliseconds(20));
+    std::getline(timedLog, header);
+    int lastGeneration = -1;
+    double lastTime = -1;
+    double lastCost = initialTimedCost;
+    while (timedLog >> generation >> cost >> seconds) {
+        assert(generation > lastGeneration && seconds >= lastTime);
+        lastGeneration = generation;
+        lastTime = seconds;
+        lastCost = cost;
+    }
+    assert(lastGeneration > 0);
+    assert(lastCost == timedEA.getGlobalBest().costo && lastCost <= initialTimedCost + 1e-9);
+    check_population(timedEA);
+    bool rejected = false;
+    try { timedEA.run(std::chrono::seconds(-1)); }
+    catch (const std::invalid_argument&) { rejected = true; }
+    assert(rejected);
+    timedEA.run(std::chrono::milliseconds(0));
+    GeneticParams::C = 18;
+    GeneticParams::patience = 0;
 
     auto invalid = best;
     invalid.y[1] = 2;
