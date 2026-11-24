@@ -12,6 +12,7 @@ MIGRANTES=2
 MUTACION=(0.01 0.05 0.1 0.2 0.3 0.4 0.5 0.6)
 PATIENCE=30
 LOG_EVERY=50
+TIME=10
 
 # Conjunto de semillas
 SEMILLAS=({1..50})
@@ -34,7 +35,8 @@ for seed in "${SEMILLAS[@]}"; do
             "$MIGRANTES" \
             "$mutate" \
             "$PATIENCE" \
-            "$LOG_EVERY"
+            "$LOG_EVERY" \
+            "$TIME"
         mv "resultados/${OUTPUT}.csv" "resultados/experiment-mutate/"
     done
 done
