@@ -3,7 +3,7 @@
 set -e
 
 # Parámetros de ejecución
-INSTANCIA="472-12.mccp"
+INSTANCIA="instances/472-12.mccp"
 ISLAS=4
 POBLACION=20
 GENERACIONES=1000
@@ -26,7 +26,7 @@ for seed in "${SEMILLAS[@]}"; do
 
         echo "Ejecutando semilla: $seed"
 
-        ./main "$INSTANCIA" "$OUTPUT" \
+        ./build/algorithm "$INSTANCIA" "$OUTPUT" \
             "$seed" \
             "$ISLAS" \
             "$POBLACION" \
