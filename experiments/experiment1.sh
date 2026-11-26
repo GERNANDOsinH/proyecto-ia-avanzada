@@ -2,8 +2,16 @@
 
 set -e
 
+# Instancias
+INSTANCIAS=(
+    "instances/472-0.mccp"
+    "instances/472-1.mccp"
+    "instances/472-3.mccp"
+    "instances/472-4.mccp"
+    "instances/LRRP-23A1.mccp"
+)
+
 # Parámetros de ejecución
-INSTANCIA="instances/472-12.mccp"
 ISLAS=4
 POBLACION=20
 GENERACIONES=1000
@@ -17,28 +25,43 @@ TIME=10
 # Conjunto de semillas
 SEMILLAS=({1..50})
 
-mkdir -p resultados/experiment-execution
+# Directorio base
+DIRECTORIO="resultados/experiment-execution"
 
-# Ejecutar algoritmo
-for seed in "${SEMILLAS[@]}"; do
+# Recorrer instancias
+for INSTANCIA in "${INSTANCIAS[@]}"; do
 
-    OUTPUT="resultados_472-12-${seed}"
+    NOMBRE=$(basename "$INSTANCIA" .mccp)
+    DESTINO="$DIRECTORIO/$NOMBRE"
 
-    echo "Ejecutando semilla: $seed"
+    mkdir -p "$DESTINO"
 
-    ./build/algorithm "$INSTANCIA" "$OUTPUT" \
-        "$seed" \
-        "$ISLAS" \
-        "$POBLACION" \
-        "$GENERACIONES" \
-        "$INTERVALO" \
-        "$MIGRANTES" \
-        "$MUTACION" \
-        "$PATIENCE" \
-        "$LOG_EVERY" \
-        "$TIME"
+    echo "Ejecutando instancia: $NOMBRE"
 
-    mv "resultados/${OUTPUT}.csv" "resultados/experiment-execution/"
+    # Recorrer semillas
+    for seed in "${SEMILLAS[@]}"; do
+
+        OUTPUT="resultados_${NOMBRE}-${seed}"
+
+        echo "Instancia: $NOMBRE | Semilla: $seed"
+
+        ./build/algorithm "$INSTANCIA" "$OUTPUT" \
+            "$seed" \
+            "$ISLAS" \
+            "$POBLACION" \
+            "$GENERACIONES" \
+            "$INTERVALO" \
+            "$MIGRANTES" \
+            "$MUTACION" \
+            "$PATIENCE" \
+            "$LOG_EVERY" \
+            "$TIME"
+
+        mv "resultados/${OUTPUT}.csv" "$DESTINO/"
+
+    done
+
+    echo "Instancia $NOMBRE finalizada"
 
 done
 
