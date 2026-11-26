@@ -82,4 +82,4 @@ def graficar_distribucion(carpeta, guardar=False):
 
     plt.show()
 
-# graficar_distribucion("resultados/experiment-execution/")
+graficar_convergencia("resultados/")
