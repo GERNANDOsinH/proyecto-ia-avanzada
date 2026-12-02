@@ -95,7 +95,6 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
             if (++visits[next][milk] != 1) fail("Recoleccion duplicada de cliente/tipo");
             if (s.z[next][milk] != base) fail("Asignacion z incompatible con base");
             load += amount;
-            e.delivered[milk] += amount;
             current = next;
         }
         if (!closed) fail("Ruta no retorna a su base");
@@ -104,7 +103,15 @@ Evaluation evaluate_solution(const solution& s, bool explain) {
                 fail("Arcos huerfanos fuera del circuito principal");
         if (load > ProblemParams::capacity(k) + eps)
             fail("Capacidad del vehiculo excedida");
-        if (!direct) storage[base][milk] += load;
+        if (closed) {
+            if (direct) {
+                // La leche llega al depósito central.
+                e.delivered[milk] += load;
+            } else {
+                // La leche queda almacenada en el centro de acopio.
+                storage[base][milk] += load;
+            }
+        }
     }
     for (int i = 0; i < N; ++i) {
         for (int m = 0; m < M; ++m) {
