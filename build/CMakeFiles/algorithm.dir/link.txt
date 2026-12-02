@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/algorithm.dir/link.d CMakeFiles/algorithm.dir/main/main.cpp.o -o algorithm  libisland_ea.a /usr/lib/libgomp.so /usr/lib/libpthread.a
