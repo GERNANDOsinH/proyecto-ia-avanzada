@@ -11,17 +11,19 @@ INTERVALO=({10..100..10})
 MIGRANTES=2
 MUTACION=0.1
 PATIENCE=30
+PENALIZACION=1000
 LOG_EVERY=50
 TIME=10
 
 # Conjunto de semillas
-SEMILLAS=({1..50})
+SEMILLAS=({1..25})
 
 mkdir -p resultados/experiment-interval
 
 # Ejecutar algoritmo
-for seed in "${SEMILLAS[@]}"; do
-    for interval in "${INTERVALO[@]}"; do
+for interval in "${INTERVALO[@]}"; do
+    mkdir -p resultados/experiment-interval/$interval-interval
+    for seed in "${SEMILLAS[@]}"; do
         OUTPUT="resultados_472-12-${seed}-${interval}"
 
         echo "Ejecutando semilla: $seed"
@@ -33,11 +35,12 @@ for seed in "${SEMILLAS[@]}"; do
             "$GENERACIONES" \
             "$interval" \
             "$MIGRANTES" \
+            "$PENALIZACION" \
             "$MUTACION" \
             "$PATIENCE" \
             "$LOG_EVERY" \
             "$TIME"
-        mv "resultados/${OUTPUT}.csv" "resultados/experiment-interval/"
+        mv "resultados/${OUTPUT}.csv" "resultados/experiment-interval/$interval-interval/"
     done
 done
 

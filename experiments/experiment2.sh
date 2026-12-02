@@ -9,6 +9,7 @@ POBLACION=20
 GENERACIONES=1000
 INTERVALO=10
 MIGRANTES=2
+PENALIZACION=1000
 MUTACION=0.1
 PATIENCE=30
 LOG_EVERY=50
@@ -21,6 +22,7 @@ mkdir -p resultados/experiment-islands
 
 # Ejecutar algoritmo
 for island in "${ISLAS[@]}"; do
+    mkdir -p resultados/experiment-islands/$island-islands
     for seed in "${SEMILLAS[@]}"; do
         OUTPUT="resultados_472-12-${seed}-${island}"
 
@@ -33,11 +35,12 @@ for island in "${ISLAS[@]}"; do
             "$GENERACIONES" \
             "$INTERVALO" \
             "$MIGRANTES" \
+            "$PENALIZACION" \
             "$MUTACION" \
             "$PATIENCE" \
             "$LOG_EVERY" \
             "$TIME"
-        mv "resultados/${OUTPUT}.csv" "resultados/experiment-islands/"
+        mv "resultados/${OUTPUT}.csv" "resultados/experiment-islands/$island-islands"
     done
 done
 

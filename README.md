@@ -5,7 +5,7 @@
 Para configurar y compilar el proyecto, ejecutar los siguientes comandos desde el directorio raíz:
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=<BUILD_TYPE>
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)
 ```
 

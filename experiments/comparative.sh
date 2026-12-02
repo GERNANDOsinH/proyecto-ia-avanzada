@@ -10,6 +10,7 @@ INTERVALO=10
 MIGRANTES=2
 PATIENCE=30
 LOG_EVERY=10
+PENALIZACION=1000
 TIME=10
 
 # Conjunto de instancias.
@@ -30,6 +31,7 @@ for instancia in "${INSTANCIAS[@]}"; do
             "$GENERACIONES" \
             "$INTERVALO" \
             "$MIGRANTES" \
+            "$PENALIZACION" \
             "$MUTACION" \
             "$PATIENCE" \
             "$LOG_EVERY" \

@@ -16,9 +16,9 @@ const fs::path carpetaResultados = "resultados";
 
 int main(int argc, char* argv[]) {
 
-    if (argc != 12 && argc != 13) {
+    if (argc != 13 && argc != 14) {
         std::cerr << "Uso: " << argv[0]
-                  << " instancia output A B C D E F G patience logEvery [segundos]\n";
+                  << " instancia output seed A B C D E F G patience logEvery [segundos]\n";
         return 1;
     }
 
@@ -33,16 +33,19 @@ int main(int argc, char* argv[]) {
         }
 
         // Configurar parámetros genéticos.
-        GeneticParams::A = std::stoi(argv[3]);
-        GeneticParams::B = std::stoi(argv[4]);
-        GeneticParams::C = std::stoi(argv[5]);
-        GeneticParams::D = std::stoi(argv[6]);
-        GeneticParams::E = std::stoi(argv[7]);
-        GeneticParams::F = std::stoi(argv[8]);
-        GeneticParams::G = std::stod(argv[9]);
-        GeneticParams::patience = std::stoi(argv[10]);
+        const auto seed = std::stoul(argv[3]);
+        GeneticParams::rng.seed(seed);
 
-        const int logEvery = std::stoi(argv[11]);
+        GeneticParams::A = std::stoi(argv[4]);
+        GeneticParams::B = std::stoi(argv[5]);
+        GeneticParams::C = std::stoi(argv[6]);
+        GeneticParams::D = std::stoi(argv[7]);
+        GeneticParams::E = std::stoi(argv[8]);
+        GeneticParams::F = std::stoi(argv[9]);
+        GeneticParams::G = std::stod(argv[10]);
+        GeneticParams::patience = std::stoi(argv[11]);
+
+        const int logEvery = std::stoi(argv[12]);
 
         if (logEvery <= 0) {
             throw std::invalid_argument(
@@ -70,8 +73,8 @@ int main(int argc, char* argv[]) {
         std::stringstream capturas;
 
         // Ejecutar algoritmo y registrar convergencia.
-        if (argc == 13) {
-            const auto tiempo = std::chrono::duration<double>(std::stod(argv[12]));
+        if (argc == 14) {
+            const auto tiempo = std::chrono::duration<double>(std::stod(argv[13]));
             algoritmo.run(tiempo, logEvery, capturas);
         } else {
             algoritmo.run(logEvery, capturas);
@@ -128,4 +131,5 @@ int main(int argc, char* argv[]) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
+    std::cout << GeneticParams::A;
 }

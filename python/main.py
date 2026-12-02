@@ -82,4 +82,4 @@ def graficar_distribucion(carpeta, guardar=False):
 
     plt.show()
 
-graficar_convergencia("resultados/")
+graficar_distribucion("resultados/experiment-islands/4-islands/")

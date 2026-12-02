@@ -17,13 +17,14 @@ POBLACION=20
 GENERACIONES=1000
 INTERVALO=10
 MIGRANTES=2
+PENALIZACION=1000
 MUTACION=0.1
 PATIENCE=30
-LOG_EVERY=50
-TIME=10
+LOG_EVERY=10
+TIME=5
 
 # Conjunto de semillas
-SEMILLAS=({1..50})
+SEMILLAS=({1..25})
 
 # Directorio base
 DIRECTORIO="resultados/experiment-execution"
@@ -52,6 +53,7 @@ for INSTANCIA in "${INSTANCIAS[@]}"; do
             "$GENERACIONES" \
             "$INTERVALO" \
             "$MIGRANTES" \
+            "$PENALIZACION" \
             "$MUTACION" \
             "$PATIENCE" \
             "$LOG_EVERY" \
